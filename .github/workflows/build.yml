@@ -10,7 +10,13 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extract source
-        run: unzip -o AutoColor-Pro-V2-source.zip -d source
+        run: |
+          ls -la
+          if [ -f AutoColor-Pro-V2-fixed.zip ]; then
+            unzip -o AutoColor-Pro-V2-fixed.zip -d source
+          else
+            unzip -o AutoColor-Pro-V2-source.zip -d source
+          fi
 
       - uses: actions/setup-java@v4
         with:

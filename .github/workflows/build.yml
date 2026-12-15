@@ -1,4 +1,4 @@
-name: Build APK V2
+name: Build AutoColor Pro
 
 on: [push, workflow_dispatch]
 
@@ -9,14 +9,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract source
+      - name: Extract source automatically
         run: |
-          ls -la
-          if [ -f AutoColor-Pro-V2-fixed.zip ]; then
-            unzip -o AutoColor-Pro-V2-fixed.zip -d source
-          else
-            unzip -o AutoColor-Pro-V2-source.zip -d source
+          ZIP=$(find . -maxdepth 1 -iname 'AutoColor*.zip' | sort -V | tail -n 1)
+          if [ -z "$ZIP" ]; then
+            echo "No AutoColor ZIP found"
+            exit 1
           fi
+          echo "Building $ZIP"
+          unzip -o "$ZIP" -d source
 
       - uses: actions/setup-java@v4
         with:
@@ -33,5 +34,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoColor-Pro-V2-APK
+          name: AutoColor-Pro-APK
           path: source/app/build/outputs/apk/debug/app-debug.apk

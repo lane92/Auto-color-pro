@@ -9,15 +9,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract source automatically
+      - name: Extract source
         run: |
           ZIP=$(find . -maxdepth 1 -iname 'AutoColor*.zip' | sort -V | tail -n 1)
-          if [ -z "$ZIP" ]; then
-            echo "No AutoColor ZIP found"
-            exit 1
-          fi
-          echo "Building $ZIP"
           unzip -o "$ZIP" -d source
+
+      - name: Enable AndroidX
+        run: |
+          printf '\nandroid.useAndroidX=true\nandroid.enableJetifier=true\n' >> source/gradle.properties
 
       - uses: actions/setup-java@v4
         with:
@@ -34,5 +33,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoColor-Pro-APK
+          name: AutoColor-Pro-V3-APK
           path: source/app/build/outputs/apk/debug/app-debug.apk
